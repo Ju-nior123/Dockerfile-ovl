@@ -1,3 +1,4 @@
+
 FROM node:20-bookworm-slim
 
 RUN apt-get update && apt-get install -y \
@@ -5,11 +6,13 @@ RUN apt-get update && apt-get install -y \
     git \
     && rm -rf /var/lib/apt/lists/*
 
-RUN git clone https://github.com/Ainz-devs/OVL-MD-V2.git /ovl_bot
-
 WORKDIR /ovl_bot
 
+COPY package*.json ./
+
 RUN npm install
+
+COPY . .
 
 EXPOSE 8000
 
